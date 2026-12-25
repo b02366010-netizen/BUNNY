@@ -170,7 +170,7 @@ class MainActivity : Activity() {
         inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
         setPadding(14, 12, 14, 12)
         setBackgroundColor(panel)
-        singleLine = true
+        isSingleLine = true
     }
 
     private fun section(label: String) = TextView(this).apply {
