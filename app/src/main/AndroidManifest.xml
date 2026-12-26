@@ -1,5 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <queries>
+        <package android:name="com.mejoy.hapi" />
+        <package android:name="com.mejoyitservice.masti" />
+    </queries>
     <application
         android:allowBackup="false"
         android:label="ʙᴜɴɴʏ"

@@ -181,18 +181,40 @@ class MainActivity : Activity() {
         setPadding(0, 20, 0, 9)
     }
 
-    private fun modeButton(label: String) = Button(this).apply {
+    private fun modeButton(label: String): Button = Button(this).apply {
         text = label
         setTextColor(if (selectedMode == label) green else Color.WHITE)
         setBackgroundColor(panel)
-        layoutParams = LinearLayout.LayoutParams(0, 54, 1f).apply { marginEnd = 8 }
+        layoutParams = LinearLayout.LayoutParams(0, 54, 1f).apply {
+            marginEnd = 8
+        }
+
         setOnClickListener {
+            val packageName = when (label) {
+                "HAPI MODE" -> "com.mejoy.hapi"
+                "MASTI MODE" -> "com.mejoyitservice.masti"
+                else -> return@setOnClickListener
+            }
+
             selectedMode = label
-            status.text = "$label selected. Set the timer and target, then start."
+            status.text = "$label selected. Opening app..."
             (parent as? LinearLayout)?.let { row ->
                 for (i in 0 until row.childCount) {
-                    (row.getChildAt(i) as? Button)?.setTextColor(if ((row.getChildAt(i) as? Button)?.text == selectedMode) green else Color.WHITE)
+                    (row.getChildAt(i) as? Button)?.setTextColor(
+                        if ((row.getChildAt(i) as? Button)?.text == selectedMode) green else Color.WHITE
+                    )
                 }
+            }
+
+            val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
+            if (launchIntent != null) {
+                startActivity(launchIntent)
+            } else {
+                Toast.makeText(
+                    this@MainActivity,
+                    "$label app is not installed or unavailable",
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
     }
